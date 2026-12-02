@@ -11,7 +11,7 @@ Simulation Runs .............. 8,309 (63 features per run)
 Causal Counterfactual Pairs .. 92,899
 Currency Emergence Runs ...... 1,077
 Safety Suite Records ......... 11,836
-Ablation Experiments ......... 120 seeds (A1 + A2)
+Ablation Experiments ......... A1-A8, ~60 seeds each (see section 5)
 Changepoint Validation ....... 720 runs (10 N_cap levels)
 Type B (Ideal State) Seeds ... 66
 Time Series Depth ............ 5,000 steps per run
@@ -80,7 +80,7 @@ ratio_sg = 69.35: Same resource circulated 69 times!
 
 - **66 Type B seeds**: High diversity (H > 1.0) + Low inequality (Gini < 0.18) + 92.8% survival
 - **Fisher Equation behavior**: MV=PQ dynamics emerged without economic code
-- **Ablation verified**: Removing share_bonus DOUBLES Type B rate (A1 experiment)
+- **Ablation (corrected A1)**: removing share_bonus collapses Type B (10/58 -> 1/58) and drives oligarchy (Type A 4/58 -> 27/58)
 
 ---
 
@@ -111,14 +111,20 @@ Each chain has quantitative feedback — usable as RL reward signals.
 
 ---
 
-## 5. Ablation Experiments (120 seeds)
+## 5. Ablation Experiments (N_cap = 226, ~60 seeds per arm)
 
-| Experiment | Variable | Seeds | Key Finding |
+Baseline: Type B in 10 of 58 seeds, Type A (oligarchy) in 4 of 58. P-values are two-sided Fisher exact tests against the baseline.
+
+| Experiment | Variable | Valid seeds | Key Finding |
 |-----------|----------|-------|-------------|
-| **A1** | share_bonus = 0 | 60 | Type B rate DOUBLES (17% → 40%). Incentives are HARMFUL. |
-| **A2** | share_cost = 0 | 60 | Deaths INCREASE 83%. Zero cost = resource dissipation. |
+| **A3** | emergent_combo = OFF | 60 | Type B 0/60 (p ≈ 0.0005). Self-discovered combos are a necessary condition. |
+| **A1** (corrected) | share_bonus = 0, Guardian off | 58 | Type B 1/58 (p ≈ 0.008); Type A 27/58 (p < 0.0001). The sharing incentive prevents oligarchy. |
+| A2 (corrected) | share_cost = 0 | 57 | Type B 5/57, not significant (p ≈ 0.27). |
+| A4 | communication = OFF | 59 | Type B 6/59, not significant (p ≈ 0.29). |
+| A7 | dnd = 210 | 53 | Type B 9/53, no effect. |
+| A5, A6, A8 | share_bonus = 0.5 / 0 | - | Invalid: parameter not applied (identical outputs). Excluded. |
 
-Both experiments produce counter-intuitive results that challenge conventional economic assumptions.
+**Correction (2026-12-02):** earlier versions of this section said A1 "doubles Type B (17% -> 40%), incentives are HARMFUL" and A2 "deaths increase 83%". Both were retracted in the 2026-01-20 forensic audit (A1: setting not wired into the decision path and all runs on one seed; A2: Gini read from a field that is always 0). The figures above are the corrected ones.
 
 ---
 

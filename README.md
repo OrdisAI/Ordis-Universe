@@ -61,7 +61,7 @@ These are **structure previews only** — all commercial use requires a paid lic
 | Causal Pairs | 92,899 counterfactual pairs | Same seed, different treatment, measured causal effects |
 | Currency Emergence | 1,077 runs | Agents spontaneously invented currency (ratio_sg > 1) |
 | Safety Suite | 11,836 records | Crisis detection -> Intervention -> Counterfactual proof |
-| Ablation Experiments | 463 seeds (A1-A8) | DVS combo is the necessary and sufficient driver of cooperation lock-in |
+| Ablation Experiments | A1-A8, ~60 seeds each (A5, A6, A8 invalid, see [Corrections](#corrections-2026-12-02)) | Self-discovered combos are a necessary condition for Type B (A3); removing the sharing incentive drives oligarchy (A1) |
 | Type B (Ideal State) | 67 seeds | High diversity + Low inequality + 92.8% survival |
 
 Each run contains 5,000 timesteps x 100+ features = **500,000+ data points per run**.
@@ -160,13 +160,28 @@ During a 720-run experiment, 9.5% of civilizations spontaneously evolved "Type B
 
 Pure bottom-up emergence of currency-like circulation — Fisher equation (MV=PQ) behavior with zero economic code.
 
-### Ablation Proof (463 seeds, 8 experiments)
+### Ablation Proof (N_cap = 226, ~60 seeds per arm)
+
+Baseline: Type B in 10 of 58 seeds (17%), Type A (oligarchy) in 4 of 58. P-values are two-sided Fisher exact tests against the baseline.
 
 | Experiment | Variable | Finding |
 |-----------|----------|---------|
-| **A3: Disable DVS combo** | emergent_combo = OFF | **Type B = 0%** (60/60 Utopia). DVS combo is the necessary condition. |
-| **A4: Disable messaging** | communication = OFF | Type B drops 17% -> 10%. Two propagation channels: broadcast + local imitation. |
-| A5-A8: Parameter sweep | share_bonus, share_cost, dnd | No significant effect on Type B rate (~17% across all). |
+| **A3: Disable combo discovery** | emergent_combo = OFF (all combos, not only DVS) | **Type B 0/60** (all Utopia), p ≈ 0.0005. Mean share rate 23.3% -> 0.5%. Self-discovered combos are a necessary condition. |
+| **A1: Remove sharing incentive** (corrected) | share_bonus = 0, Guardian off | **Type B 1/58** (p ≈ 0.008); **Type A 4/58 -> 27/58** (p < 0.0001); mean Gini 0.252 -> 0.459. The sharing incentive is needed to prevent oligarchy. |
+| A2: Free sharing (corrected) | share_cost = 0 | Type B 5/57, not significant (p ≈ 0.27). More runs settle in the low-activity Utopia state (36/57). |
+| A4: Disable messaging | communication = OFF | Type B 6/59, **not significant** (p ≈ 0.29). No conclusion. |
+| A7: dnd = 210 | dnd | Type B 9/53, no effect (p = 1.0). |
+| ~~A5, A6, A8~~ | share_bonus = 0.5 / 0 | **Invalid.** The parameter was not applied: the three arms have different settings but byte-identical outputs. Excluded. |
+
+#### Corrections (2026-12-02)
+
+Earlier versions of this page and of DATA_INVENTORY.md reported three results that do not hold:
+
+- **A1 "share_bonus = 0 doubles Type B (17% -> 40%), incentives are harmful"**: retracted in the 2026-01-20 forensic audit. The setting was not wired into the decision path, and all 60 runs used the same seed. The corrected run (table above) shows the opposite.
+- **A2 "deaths increase 83%"**: retracted in the same audit. Gini was read from a field that is always 0. Corrected figures are in the table above.
+- **A5-A8 "no significant effect (~17% across all)"**: A5, A6 and A8 had the same wiring problem (see table). A4 was reported as "17% -> 10%", which is not statistically significant.
+
+2 of the 129 Ablation SFT entries were written from the retracted A1/A2 figures and should be excluded until they are regenerated.
 
 DVS combo discovery at ~step 100 triggers irreversible cooperation lock-in: share_rate jumps from 0.95% to 86.6% in <50 ticks.
 
@@ -237,7 +252,7 @@ Ordis-Universe/
 | Property | Ordis | Typical Datasets |
 |----------|-------|-----------------|
 | Reproducibility | Macro-deterministic (4-way RNG isolation + config_hash) | Impossible |
-| Causal structure | Interventional (463-seed ablation suite) | Observational only |
+| Causal structure | Interventional (ablation suite, ~60 seeds per arm) | Observational only |
 | Temporal depth | 5,000 continuous steps | Sparse sampling |
 | Hierarchy | Individual -> Group -> System -> Emergence | Single-level |
 | Emergence | Currency, politics, consciousness (zero hardcoding) | None |
@@ -267,7 +282,7 @@ No hardcoded rule says "sharing is good" or "intervention is bad." The model mus
 | **Parallel Worlds** (240 pairs) | Consequence prediction | Same DNA, different fate — learns that context determines outcome, not action alone |
 | **Safety Suite** (11,836) | Intervention judgment | When to act, when to observe, when to step back — contextual authority |
 | **Theory-Mined SFT** (92,899) | Verifiable reasoning | Must compute C=sqrt(H x N) each time — reasoning, not memorization |
-| **Ablation SFT** (129) | Sensitivity analysis | Which variable is decisive (DVS combo) vs. which is noise (share_bonus) |
+| **Ablation SFT** (129) | Sensitivity analysis | Which variable is decisive (combo discovery, sharing incentive). 2 entries need regeneration, see [Corrections](#corrections-2026-12-02) |
 | **Causal DAGs** (1,630) | Causal structure | Directed graphs with lag and strength — understands cause vs. correlation |
 | **Cognitive Protocol** (130) | Metacognition | Knows what it doesn't know — refuses to hallucinate |
 | **Anti-Gaslighting** (2,000) | Judgment independence | Maintains correct conclusions under adversarial pressure |
